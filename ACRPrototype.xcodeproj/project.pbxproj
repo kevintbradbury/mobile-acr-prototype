@@ -1,0 +1,340 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00100000000000000000001 /* ACRPrototypeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000001 /* ACRPrototypeApp.swift */; };
+		A00100000000000000000002 /* ACRModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000002 /* ACRModels.swift */; };
+		A00100000000000000000003 /* ACRProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000003 /* ACRProtocols.swift */; };
+		A00100000000000000000004 /* AudioSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000004 /* AudioSessionCoordinator.swift */; };
+		A00100000000000000000005 /* SegmentAccumulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000005 /* SegmentAccumulator.swift */; };
+		A00100000000000000000006 /* AudioCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000006 /* AudioCaptureService.swift */; };
+		A00100000000000000000007 /* MockFingerprintGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000007 /* MockFingerprintGenerator.swift */; };
+		A00100000000000000000008 /* QueuedFingerprintEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* QueuedFingerprintEntity.swift */; };
+		A00100000000000000000009 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000009 /* PersistenceController.swift */; };
+		A0010000000000000000000A /* CoreDataFingerprintQueueRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000A /* CoreDataFingerprintQueueRepository.swift */; };
+		A0010000000000000000000B /* ACRViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000B /* ACRViewModel.swift */; };
+		A0010000000000000000000C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000C /* ContentView.swift */; };
+		A0010000000000000000000F /* CaptureSessionHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000F /* CaptureSessionHistoryStore.swift */; };
+		A00100000000000000000010 /* CaptureHealthMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000010 /* CaptureHealthMonitor.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B00100000000000000000001 /* ACRPrototypeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRPrototypeApp.swift; sourceTree = "<group>"; };
+		B00100000000000000000002 /* ACRModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRModels.swift; sourceTree = "<group>"; };
+		B00100000000000000000003 /* ACRProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRProtocols.swift; sourceTree = "<group>"; };
+		B00100000000000000000004 /* AudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionCoordinator.swift; sourceTree = "<group>"; };
+		B00100000000000000000005 /* SegmentAccumulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentAccumulator.swift; sourceTree = "<group>"; };
+		B00100000000000000000006 /* AudioCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureService.swift; sourceTree = "<group>"; };
+		B00100000000000000000007 /* MockFingerprintGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockFingerprintGenerator.swift; sourceTree = "<group>"; };
+		B00100000000000000000008 /* QueuedFingerprintEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueuedFingerprintEntity.swift; sourceTree = "<group>"; };
+		B00100000000000000000009 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		B0010000000000000000000A /* CoreDataFingerprintQueueRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataFingerprintQueueRepository.swift; sourceTree = "<group>"; };
+		B0010000000000000000000B /* ACRViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRViewModel.swift; sourceTree = "<group>"; };
+		B0010000000000000000000C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B0010000000000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B0010000000000000000000E /* ACRPrototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ACRPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0010000000000000000000F /* CaptureSessionHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSessionHistoryStore.swift; sourceTree = "<group>"; };
+		B00100000000000000000010 /* CaptureHealthMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureHealthMonitor.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C00100000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D00100000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D00100000000000000000002 /* ACRPrototype */,
+				D00100000000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D00100000000000000000002 /* ACRPrototype */ = {
+			isa = PBXGroup;
+			children = (
+				D00100000000000000000003 /* App */,
+				D00100000000000000000004 /* Domain */,
+				D00100000000000000000005 /* Audio */,
+				D00100000000000000000006 /* Fingerprinting */,
+				D00100000000000000000007 /* Persistence */,
+				D00100000000000000000008 /* Presentation */,
+				D0010000000000000000000A /* Diagnostics */,
+				B0010000000000000000000D /* Info.plist */,
+			);
+			path = ACRPrototype;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000001 /* ACRPrototypeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000004 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000002 /* ACRModels.swift */,
+				B00100000000000000000003 /* ACRProtocols.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000005 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000004 /* AudioSessionCoordinator.swift */,
+				B00100000000000000000005 /* SegmentAccumulator.swift */,
+				B00100000000000000000006 /* AudioCaptureService.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000006 /* Fingerprinting */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000007 /* MockFingerprintGenerator.swift */,
+			);
+			path = Fingerprinting;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000007 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000008 /* QueuedFingerprintEntity.swift */,
+				B00100000000000000000009 /* PersistenceController.swift */,
+				B0010000000000000000000A /* CoreDataFingerprintQueueRepository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000008 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				B0010000000000000000000B /* ACRViewModel.swift */,
+				B0010000000000000000000C /* ContentView.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		D00100000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0010000000000000000000E /* ACRPrototype.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D0010000000000000000000A /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				B0010000000000000000000F /* CaptureSessionHistoryStore.swift */,
+				B00100000000000000000010 /* CaptureHealthMonitor.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E00100000000000000000001 /* ACRPrototype */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800100000000000000000002 /* Build configuration list for PBXNativeTarget "ACRPrototype" */;
+			buildPhases = (
+				F00100000000000000000001 /* Sources */,
+				C00100000000000000000001 /* Frameworks */,
+				F00100000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ACRPrototype;
+			productName = ACRPrototype;
+			productReference = B0010000000000000000000E /* ACRPrototype.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E00100000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E00100000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 800100000000000000000001 /* Build configuration list for PBXProject "ACRPrototype" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D00100000000000000000001;
+			productRefGroup = D00100000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E00100000000000000000001 /* ACRPrototype */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F00100000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F00100000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00100000000000000000001 /* ACRPrototypeApp.swift in Sources */,
+				A00100000000000000000002 /* ACRModels.swift in Sources */,
+				A00100000000000000000003 /* ACRProtocols.swift in Sources */,
+				A00100000000000000000004 /* AudioSessionCoordinator.swift in Sources */,
+				A00100000000000000000005 /* SegmentAccumulator.swift in Sources */,
+				A00100000000000000000006 /* AudioCaptureService.swift in Sources */,
+				A00100000000000000000007 /* MockFingerprintGenerator.swift in Sources */,
+				A00100000000000000000008 /* QueuedFingerprintEntity.swift in Sources */,
+				A00100000000000000000009 /* PersistenceController.swift in Sources */,
+				A0010000000000000000000A /* CoreDataFingerprintQueueRepository.swift in Sources */,
+				A0010000000000000000000B /* ACRViewModel.swift in Sources */,
+				A0010000000000000000000C /* ContentView.swift in Sources */,
+				A0010000000000000000000F /* CaptureSessionHistoryStore.swift in Sources */,
+				A00100000000000000000010 /* CaptureHealthMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		900100000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		900100000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		900100000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8X642ANAM2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ACRPrototype/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ACRPrototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		900100000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8X642ANAM2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ACRPrototype/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ACRPrototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		800100000000000000000001 /* Build configuration list for PBXProject "ACRPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900100000000000000000001 /* Debug */,
+				900100000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		800100000000000000000002 /* Build configuration list for PBXNativeTarget "ACRPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				900100000000000000000003 /* Debug */,
+				900100000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E00100000000000000000002 /* Project object */;
+}
