@@ -39,6 +39,8 @@ final class AudioCaptureService: AudioCapturing {
         state = .starting
         do {
             try sessionCoordinator.activate()
+            diagnostic(.inputGain, sessionCoordinator.inputGainDiagnostic)
+            diagnostic(.inputSource, sessionCoordinator.inputSourceDiagnostic)
             accumulator.beginSession()
             segmentHandler = onSegment
             try startEngine()

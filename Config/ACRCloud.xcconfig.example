@@ -1,0 +1,4 @@
+// Copy this file to ACRCloud.local.xcconfig, then enter local credentials.
+ACRCLOUD_HOST = Test
+ACRCLOUD_ACCESS_KEY = Test
+ACRCLOUD_ACCESS_SECRET = Test

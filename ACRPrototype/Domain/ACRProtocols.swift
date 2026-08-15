@@ -26,6 +26,10 @@ protocol ACRRecognizing: Sendable {
     func recognize(fingerprint: Data) async throws -> ACRRecognitionResult
 }
 
+protocol ACRPCMRecognizing: Sendable {
+    func recognizePCM(_ segment: CapturedAudioSegment) async throws -> ACRRecognitionResult
+}
+
 protocol ACRBackendSubmitting: Sendable {
     func submit(_ result: ACRRecognitionResult, idempotencyKey: UUID) async throws -> BackendReceipt
 }

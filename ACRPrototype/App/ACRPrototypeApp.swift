@@ -8,7 +8,15 @@ struct ACRPrototypeApp: App {
     init() {
         let persistence = PersistenceController()
         let repository = CoreDataFingerprintQueueRepository(container: persistence.container)
-        let generator = MockFingerprintGenerator()
+        let generator: FingerprintGenerating
+        let recognizer: ACRRecognizing
+        if let credentials = try? ACRCloudCredentials.load() {
+            generator = ACRCloudFingerprintGenerator()
+            recognizer = ACRCloudRecognizer(credentials: credentials)
+        } else {
+            generator = MockFingerprintGenerator()
+            recognizer = UnconfiguredACRCloudRecognizer()
+        }
         let audioSession = AudioSessionCoordinator()
         let capture = AudioCaptureService(sessionCoordinator: audioSession)
 
@@ -16,7 +24,8 @@ struct ACRPrototypeApp: App {
             wrappedValue: ACRViewModel(
                 captureService: capture,
                 fingerprintGenerator: generator,
-                queueRepository: repository
+                queueRepository: repository,
+                recognizer: recognizer
             )
         )
     }
@@ -26,9 +35,14 @@ struct ACRPrototypeApp: App {
             ContentView(viewModel: viewModel)
                 .task { await viewModel.refreshQueue() }
         }
-        .onChange(of: scenePhase) { newPhase in
-            viewModel.scenePhaseChanged(newPhase)
+        .onChange(of: scenePhase) { _, newValue in
+            viewModel.scenePhaseChanged(newValue)
         }
     }
 }
 
+struct UnconfiguredACRCloudRecognizer: ACRRecognizing {
+    func recognize(fingerprint: Data) async throws -> ACRRecognitionResult {
+        throw ACRPrototypeError.acrCloudNotConfigured
+    }
+}

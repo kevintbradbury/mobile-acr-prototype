@@ -3,7 +3,7 @@ import Foundation
 enum CaptureEventKind: String, Codable, CaseIterable, Sendable {
     case started, stopped, interruptionBegan, interruptionEnded, routeChanged
     case mediaServicesLost, mediaServicesReset, enteredBackground, enteredForeground
-    case engineRestarted, unexpectedStop, failure
+    case engineRestarted, unexpectedStop, inputGain, inputSource, failure
 }
 
 struct CaptureTimelineEvent: Identifiable, Codable, Sendable {

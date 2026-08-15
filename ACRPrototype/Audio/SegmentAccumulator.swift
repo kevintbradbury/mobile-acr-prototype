@@ -13,7 +13,7 @@ final class SegmentAccumulator: @unchecked Sendable {
     private var sampleRate: Double = 0
     private var discontinuityPending = false
 
-    init(targetDuration: TimeInterval = 6, minimumFlushDuration: TimeInterval = 1) {
+    init(targetDuration: TimeInterval = 10, minimumFlushDuration: TimeInterval = 1) {
         self.targetDuration = targetDuration
         self.minimumFlushDuration = minimumFlushDuration
     }
@@ -94,7 +94,36 @@ final class SegmentAccumulator: @unchecked Sendable {
             sampleRate: sampleRate,
             channelCount: 1,
             pcm16MonoData: data,
+            audioSignal: signalDiagnostics(for: data),
             hasDiscontinuityBefore: discontinuityPending
+        )
+    }
+
+    private func signalDiagnostics(for data: Data) -> AudioSignalDiagnostics {
+        let sampleCount = data.count / MemoryLayout<Int16>.size
+        guard sampleCount > 0 else {
+            return AudioSignalDiagnostics(rmsDbFS: -120, peakDbFS: -120, clippedSampleFraction: 0)
+        }
+
+        var sumOfSquares = 0.0
+        var peak = 0.0
+        var clippedSamples = 0
+        data.withUnsafeBytes { rawBuffer in
+            let bytes = rawBuffer.bindMemory(to: UInt8.self)
+            for index in stride(from: 0, to: sampleCount * 2, by: 2) {
+                let raw = UInt16(bytes[index]) | (UInt16(bytes[index + 1]) << 8)
+                let normalized = min(1, abs(Double(Int16(bitPattern: raw))) / Double(Int16.max))
+                sumOfSquares += normalized * normalized
+                peak = max(peak, normalized)
+                if normalized >= 0.98 { clippedSamples += 1 }
+            }
+        }
+
+        let floor = 0.000_001
+        return AudioSignalDiagnostics(
+            rmsDbFS: 20 * log10(max(sqrt(sumOfSquares / Double(sampleCount)), floor)),
+            peakDbFS: 20 * log10(max(peak, floor)),
+            clippedSampleFraction: Double(clippedSamples) / Double(sampleCount)
         )
     }
 }
@@ -106,4 +135,3 @@ private extension NSLock {
         return try body()
     }
 }
-

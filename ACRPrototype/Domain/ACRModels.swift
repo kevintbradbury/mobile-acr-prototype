@@ -29,6 +29,7 @@ struct CapturedAudioSegment: Sendable {
     let sampleRate: Double
     let channelCount: Int
     let pcm16MonoData: Data
+    let audioSignal: AudioSignalDiagnostics
     let hasDiscontinuityBefore: Bool
 
     var duration: TimeInterval {
@@ -37,10 +38,45 @@ struct CapturedAudioSegment: Sendable {
     }
 }
 
+struct AudioSignalDiagnostics: Codable, Sendable {
+    let rmsDbFS: Double
+    let peakDbFS: Double
+    let clippedSampleFraction: Double
+
+    var isLowSignal: Bool { rmsDbFS < -45 }
+
+    var summary: String {
+        String(
+            format: "RMS %.1f dBFS · peak %.1f dBFS · clipped %.2f%%%@",
+            rmsDbFS, peakDbFS, clippedSampleFraction * 100, isLowSignal ? " · low signal" : ""
+        )
+    }
+}
+
 struct AudioFingerprint: Sendable {
     let data: Data
     let algorithmVersion: String
     let audioDuration: TimeInterval
+}
+
+enum RecognitionAttemptOutcome: String, Codable, Sendable {
+    case accepted
+    case rejected
+    case failed
+}
+
+struct RecognitionAttemptRecord: Identifiable, Codable, Sendable {
+    let id: UUID
+    let timestamp: Date
+    let captureSessionID: UUID
+    let segmentSequence: Int64
+    let audioDuration: TimeInterval
+    let fingerprintByteCount: Int
+    let audioSignal: AudioSignalDiagnostics?
+    let elapsedMs: Int
+    let outcome: RecognitionAttemptOutcome
+    let providerRequestID: String?
+    let detail: String
 }
 
 enum QueueItemState: String, Codable, Sendable {
@@ -78,6 +114,7 @@ enum ACRPrototypeError: LocalizedError {
     case captureNotRunning
     case emptyFingerprint
     case persistence(String)
+    case acrCloudNotConfigured
 
     var errorDescription: String? {
         switch self {
@@ -93,7 +130,8 @@ enum ACRPrototypeError: LocalizedError {
             return "Fingerprint generation returned no data."
         case .persistence(let message):
             return "The local queue could not be saved: \(message)"
+        case .acrCloudNotConfigured:
+            return "ACRCloud is not configured. Add the XCFramework and local credentials before Phase 2 device testing."
         }
     }
 }
-

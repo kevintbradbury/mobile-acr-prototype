@@ -84,6 +84,33 @@ struct ContentView: View {
                     }
                 }
 
+                Section("ACRCloud Phase 2 metrics") {
+                    Text("Accepted \(viewModel.recognitionMetrics.acceptedCount) · Rejected \(viewModel.recognitionMetrics.rejectedCount) · Failed \(viewModel.recognitionMetrics.failedCount)")
+                        .font(.subheadline)
+                    Text("Acceptance rate: \(viewModel.recognitionMetrics.acceptanceRate, format: .percent.precision(.fractionLength(1)))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if viewModel.recognitionMetrics.attempts.isEmpty {
+                        Text("No recognition attempts yet.")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(viewModel.recognitionMetrics.attempts.prefix(20)) { attempt in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Segment \(attempt.segmentSequence) · \(attempt.outcome.rawValue.capitalized)")
+                                    .font(.subheadline.weight(.medium))
+                                Text("\(attempt.elapsedMs) ms · \(attempt.fingerprintByteCount) bytes · \(attempt.detail)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                if let audioSignal = attempt.audioSignal {
+                                    Text(audioSignal.summary)
+                                        .font(.caption)
+                                        .foregroundStyle(audioSignal.isLowSignal ? .orange : .secondary)
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Section("Phase boundary") {
                     Label("Fingerprinting: prototype SHA-256 mock", systemImage: "testtube.2")
                     Label("Recognition: not connected", systemImage: "cloud.slash")

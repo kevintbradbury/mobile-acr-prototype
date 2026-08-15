@@ -44,6 +44,14 @@ expand the latest session. `interruptionBegan` indicates a formal iOS interrupti
 `routeChanged` or `mediaServicesLost` indicates an audio-system change; `unexpectedStop`
 indicates the foreground health audit found the engine stopped or stalled.
 
+## Phase 2: ACRCloud recognition
+
+The app retains every recognition attempt locally: session and segment identity, fingerprint size,
+provider request ID, accepted/rejected/failed outcome, error detail, and latency. Add the vendor
+`ACRCloudiOSSDK.xcframework` in Xcode and supply the ACRCloud host/access-key/access-secret through
+uncommitted local configuration; never commit those credentials. The Phase 2 metrics view is the source
+for the device-test results report.
+
 The microphone indicator remains visible while capture is active. Capture stops after force-quit, process termination, reboot, permission revocation, or unrecoverable audio-session failure.
 
 ## Next phases

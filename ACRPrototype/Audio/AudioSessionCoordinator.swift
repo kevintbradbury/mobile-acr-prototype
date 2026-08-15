@@ -71,6 +71,7 @@ final class AudioSessionCoordinator {
             options: [.allowBluetoothHFP]
         )
         try session.setActive(true, options: [])
+        try preferBottomBuiltInMicrophone()
 
         guard session.isInputAvailable else {
             throw ACRPrototypeError.noInputRoute
@@ -79,6 +80,35 @@ final class AudioSessionCoordinator {
 
     func deactivate() {
         try? session.setActive(false, options: [.notifyOthersOnDeactivation])
+    }
+
+    private func preferBottomBuiltInMicrophone() throws {
+        guard
+            let builtInInput = session.availableInputs?.first(where: { $0.portType == .builtInMic }),
+            let bottomSource = builtInInput.dataSources?.first(where: {
+                $0.dataSourceName.caseInsensitiveCompare("Bottom") == .orderedSame
+            })
+        else { return }
+
+        try session.setPreferredInput(builtInInput)
+        try builtInInput.setPreferredDataSource(bottomSource)
+    }
+
+    var inputGainDiagnostic: String {
+        let route = session.currentRoute.inputs.map { "\($0.portType.rawValue): \($0.portName)" }.joined(separator: ", ")
+        return String(
+            format: "route=%@; currentGain=%.2f; gainSettable=%@",
+            route.isEmpty ? "none" : route,
+            session.inputGain,
+            session.isInputGainSettable ? "true" : "false"
+        )
+    }
+
+    var inputSourceDiagnostic: String {
+        guard let input = session.currentRoute.inputs.first else { return "activeInput=none" }
+        let available = input.dataSources?.map(\.dataSourceName).joined(separator: ", ") ?? "not exposed"
+        let selected = input.selectedDataSource?.dataSourceName ?? "system default"
+        return "activeInput=\(input.portType.rawValue): \(input.portName); selectedSource=\(selected); availableSources=\(available)"
     }
 
     private func handleInterruption(_ notification: Notification) {

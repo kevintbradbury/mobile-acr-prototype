@@ -21,7 +21,25 @@
 		A0010000000000000000000C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000C /* ContentView.swift */; };
 		A0010000000000000000000F /* CaptureSessionHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010000000000000000000F /* CaptureSessionHistoryStore.swift */; };
 		A00100000000000000000010 /* CaptureHealthMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000010 /* CaptureHealthMonitor.swift */; };
+		A00100000000000000000011 /* ACRCloudMetricsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000011 /* ACRCloudMetricsStore.swift */; };
+		A00100000000000000000012 /* ACRCloudRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000012 /* ACRCloudRecognizer.swift */; };
+		A00100000000000000000013 /* ACRCloudiOSSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B00100000000000000000014 /* ACRCloudiOSSDK.xcframework */; };
+		A00100000000000000000014 /* ACRCloudiOSSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B00100000000000000000014 /* ACRCloudiOSSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		G00100000000000000000001 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				A00100000000000000000014 /* ACRCloudiOSSDK.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		B00100000000000000000001 /* ACRPrototypeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRPrototypeApp.swift; sourceTree = "<group>"; };
@@ -40,6 +58,10 @@
 		B0010000000000000000000E /* ACRPrototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ACRPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0010000000000000000000F /* CaptureSessionHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSessionHistoryStore.swift; sourceTree = "<group>"; };
 		B00100000000000000000010 /* CaptureHealthMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureHealthMonitor.swift; sourceTree = "<group>"; };
+		B00100000000000000000011 /* ACRCloudMetricsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRCloudMetricsStore.swift; sourceTree = "<group>"; };
+		B00100000000000000000012 /* ACRCloudRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ACRCloudRecognizer.swift; sourceTree = "<group>"; };
+		B00100000000000000000013 /* ACRCloud.local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/ACRCloud.local.xcconfig; sourceTree = SOURCE_ROOT; };
+		B00100000000000000000014 /* ACRCloudiOSSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Frameworks/ACRCloudiOSSDK.xcframework; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A00100000000000000000013 /* ACRCloudiOSSDK.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +94,8 @@
 				D00100000000000000000007 /* Persistence */,
 				D00100000000000000000008 /* Presentation */,
 				D0010000000000000000000A /* Diagnostics */,
+				D0010000000000000000000B /* Config */,
+				B00100000000000000000014 /* ACRCloudiOSSDK.xcframework */,
 				B0010000000000000000000D /* Info.plist */,
 			);
 			path = ACRPrototype;
@@ -107,6 +132,7 @@
 			isa = PBXGroup;
 			children = (
 				B00100000000000000000007 /* MockFingerprintGenerator.swift */,
+				B00100000000000000000012 /* ACRCloudRecognizer.swift */,
 			);
 			path = Fingerprinting;
 			sourceTree = "<group>";
@@ -143,8 +169,17 @@
 			children = (
 				B0010000000000000000000F /* CaptureSessionHistoryStore.swift */,
 				B00100000000000000000010 /* CaptureHealthMonitor.swift */,
+				B00100000000000000000011 /* ACRCloudMetricsStore.swift */,
 			);
 			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		D0010000000000000000000B /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B00100000000000000000013 /* ACRCloud.local.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -156,6 +191,7 @@
 			buildPhases = (
 				F00100000000000000000001 /* Sources */,
 				C00100000000000000000001 /* Frameworks */,
+				G00100000000000000000001 /* Embed Frameworks */,
 				F00100000000000000000002 /* Resources */,
 			);
 			buildRules = (
@@ -229,6 +265,8 @@
 				A0010000000000000000000C /* ContentView.swift in Sources */,
 				A0010000000000000000000F /* CaptureSessionHistoryStore.swift in Sources */,
 				A00100000000000000000010 /* CaptureHealthMonitor.swift in Sources */,
+				A00100000000000000000011 /* ACRCloudMetricsStore.swift in Sources */,
+				A00100000000000000000012 /* ACRCloudRecognizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -275,12 +313,14 @@
 		};
 		900100000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B00100000000000000000013 /* ACRCloud.local.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8X642ANAM2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ACRPrototype/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.ACRPrototype;
@@ -295,12 +335,14 @@
 		};
 		900100000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B00100000000000000000013 /* ACRCloud.local.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8X642ANAM2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ACRPrototype/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.ACRPrototype;
