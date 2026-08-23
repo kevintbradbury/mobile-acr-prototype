@@ -1,6 +1,7 @@
-# ACR Prototype — Phase 1
+# ACR Prototype
 
-This Xcode project is the runnable foundation for the mobile ACR feature.
+This Xcode project is the runnable foundation for the mobile ACR feature. Phase 1 capture diagnostics,
+Phase 2 ACRCloud direct-PCM recognition, and the initial Phase 3 durable delivery proof are complete.
 
 ## Phase 1 scope
 
@@ -54,9 +55,11 @@ for the device-test results report.
 
 The microphone indicator remains visible while capture is active. Capture stops after force-quit, process termination, reboot, permission revocation, or unrecoverable audio-session failure.
 
-## Next phases
+## Remaining hardening
 
-1. Real ACRCloud XCFramework adapter and PCM/fingerprint validation.
-2. Durable queue leases, crash recovery, retry classification, and backoff.
-3. Backend REST delivery with authentication and idempotency.
-4. `BGTaskScheduler`, observability, failure injection, and production hardening.
+1. **Client durability:** outbox records are persisted before delivery, leased for 60 seconds while in flight,
+   retried with capped exponential backoff, and scheduled through `BGTaskScheduler` when the app backgrounds.
+2. **Backend idempotency:** the Worker must persist each `idempotencyKey` and return a stable result for repeats.
+   This is the remaining requirement to measure duplicate processing below 0.1%.
+3. **Device validation:** run controlled network-loss, authentication-failure, background, and force-quit tests;
+   record results in `PHASE3_DELIVERY_RUN.md`.

@@ -24,7 +24,7 @@ struct ContentView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(viewModel.isCapturing ? .red : .accentColor)
 
-                    Text("Capture is divided into six-second segments. Each segment receives a mock fingerprint and is saved before future network processing.")
+                    Text("Capture is divided into ten-second segments. Audio is recognized with ACRCloud and accepted results enter the durable delivery outbox.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -111,10 +111,40 @@ struct ContentView: View {
                     }
                 }
 
+                Section("Phase 3 delivery outbox") {
+                    Text("Queued \(viewModel.deliveryStore.queuedCount) · Delivered \(viewModel.deliveryStore.deliveredCount)")
+                    if viewModel.deliveryStore.retryWaitingCount > 0 {
+                        Text("\(viewModel.deliveryStore.retryWaitingCount) waiting for scheduled retry")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Text("Duplicate processing: \(viewModel.deliveryStore.duplicateProcessingRate, format: .percent.precision(.fractionLength(1)))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if let metrics = viewModel.deliveryStore.backendMetrics {
+                        Text("Worker metric: \(metrics.duplicateRequests) duplicates / \(metrics.totalRequests) requests")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    if let failure = viewModel.deliveryStore.lastDeliveryFailure {
+                        Text("Last delivery error: \(failure)")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+                    Button(viewModel.deliveryStore.isTerminationTestHoldEnabled ? "Release test deliveries" : "Enable termination test hold") {
+                        viewModel.toggleTerminationTestHold()
+                    }
+                    Text(viewModel.deliveryStore.isTerminationTestHoldEnabled
+                         ? "Accepted results remain queued across relaunch until released."
+                         : "Local adapter delivers accepted results immediately.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section("Phase boundary") {
-                    Label("Fingerprinting: prototype SHA-256 mock", systemImage: "testtube.2")
-                    Label("Recognition: not connected", systemImage: "cloud.slash")
-                    Label("Backend delivery: not connected", systemImage: "arrow.up.circle.dotted")
+                    Label("Recognition: ACRCloud direct PCM", systemImage: "waveform.badge.mic")
+                    Label("Delivery: authenticated Worker with persisted idempotency keys", systemImage: "arrow.up.circle")
+                    Label("Recovery: lease, exponential retry, and background processing", systemImage: "arrow.triangle.2.circlepath")
                 }
             }
             .navigationTitle("ACR Prototype")

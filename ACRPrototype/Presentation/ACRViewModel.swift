@@ -11,6 +11,7 @@ final class ACRViewModel: ObservableObject {
     @Published private(set) var lastError: String?
     let sessionHistory: CaptureSessionHistoryStore
     let recognitionMetrics: ACRCloudMetricsStore
+    let deliveryStore: Phase3MockDeliveryStore
 
     private let captureService: AudioCapturing
     private let fingerprintGenerator: FingerprintGenerating
@@ -21,7 +22,8 @@ final class ACRViewModel: ObservableObject {
         captureService: AudioCapturing,
         fingerprintGenerator: FingerprintGenerating,
         queueRepository: FingerprintQueueRepository,
-        recognizer: ACRRecognizing
+        recognizer: ACRRecognizing,
+        backend: ACRBackendSubmitting? = nil
     ) {
         self.captureService = captureService
         self.fingerprintGenerator = fingerprintGenerator
@@ -29,6 +31,7 @@ final class ACRViewModel: ObservableObject {
         self.recognizer = recognizer
         self.sessionHistory = CaptureSessionHistoryStore()
         self.recognitionMetrics = ACRCloudMetricsStore()
+        self.deliveryStore = Phase3MockDeliveryStore(backend: backend)
         self.captureService.onStateChange = { [weak self] state in
             self?.captureState = state
             if case .failed(let message) = state {
@@ -66,6 +69,15 @@ final class ACRViewModel: ObservableObject {
         } catch {
             lastError = error.localizedDescription
         }
+    }
+
+    func resumePendingDelivery() async {
+        await deliveryStore.deliverPending()
+        await deliveryStore.refreshBackendMetrics()
+    }
+
+    func toggleTerminationTestHold() {
+        deliveryStore.setTerminationTestHold(!deliveryStore.isTerminationTestHoldEnabled)
     }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
@@ -157,6 +169,9 @@ final class ACRViewModel: ObservableObject {
                     detail: result.message ?? (outcome == .accepted ? "ACRCloud accepted direct PCM" : "ACRCloud returned no match")
                 )
             )
+            if outcome == .accepted {
+                deliveryStore.enqueueAcceptedResult(result, sessionID: segment.captureSessionID, sequence: segment.sequence)
+            }
             recognitionLogger.notice("directPCMRecognition\(outcome == .accepted ? "Accepted" : "Rejected", privacy: .public): sequence=\(segment.sequence, privacy: .public); status=\(result.statusCode, privacy: .public); matches=\(result.matches.count, privacy: .public); detail=\(result.message ?? "none", privacy: .public)")
         } catch {
             recognitionMetrics.record(

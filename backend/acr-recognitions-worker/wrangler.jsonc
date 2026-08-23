@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "acr-recognitions",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "secrets": { "required": ["RECOGNITIONS_API_TOKEN"] },
+  "d1_databases": [{
+    "binding": "RECOGNITIONS_DB",
+    "database_name": "acr-recognitions",
+    "database_id": "7e41570d-4479-4a52-812e-c985215559d6"
+  }],
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+}

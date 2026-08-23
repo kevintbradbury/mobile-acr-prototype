@@ -32,6 +32,11 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>processing</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.example.ACRPrototype.delivery</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
@@ -47,5 +52,11 @@
 	<string>$(ACRCLOUD_ACCESS_KEY)</string>
 	<key>ACRCloudAccessSecret</key>
 	<string>$(ACRCLOUD_ACCESS_SECRET)</string>
+	<key>RecognitionBackendHost</key>
+	<string>$(RECOGNITION_BACKEND_HOST)</string>
+	<key>RecognitionBackendPath</key>
+	<string>$(RECOGNITION_BACKEND_PATH)</string>
+	<key>RecognitionBackendToken</key>
+	<string>$(RECOGNITION_BACKEND_TOKEN)</string>
 </dict>
 </plist>

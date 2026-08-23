@@ -16,6 +16,64 @@ struct ACRCloudCredentials: Sendable {
     }
 }
 
+struct RecognitionBackendCredentials: Sendable {
+    let url: URL
+    let token: String
+
+    static func load() -> RecognitionBackendCredentials? {
+        guard
+            let host = Bundle.main.object(forInfoDictionaryKey: "RecognitionBackendHost") as? String,
+            let path = Bundle.main.object(forInfoDictionaryKey: "RecognitionBackendPath") as? String,
+            let token = Bundle.main.object(forInfoDictionaryKey: "RecognitionBackendToken") as? String,
+            !host.isEmpty, !path.isEmpty, !token.isEmpty
+        else { return nil }
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = host
+        components.path = path.hasPrefix("/") ? path : "/\(path)"
+        guard let url = components.url else { return nil }
+        return RecognitionBackendCredentials(url: url, token: token)
+    }
+}
+
+struct CloudflareRecognitionBackend: ACRBackendSubmitting, ACRBackendMetricsReading {
+    let credentials: RecognitionBackendCredentials
+
+    func submit(_ result: ACRRecognitionResult, idempotencyKey: UUID) async throws -> BackendReceipt {
+        guard let match = result.matches.first else { throw ACRPrototypeError.persistence("Cannot deliver an empty recognition result.") }
+        let body: [String: Any] = [
+            "idempotencyKey": idempotencyKey.uuidString,
+            "deviceId": "ios-poc",
+            "result": ["title": match.title ?? "Unknown", "confidence": Double(match.score ?? 0) / 100]
+        ]
+        var request = URLRequest(url: credentials.url)
+        request.httpMethod = "POST"
+        request.setValue("Bearer \(credentials.token)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw ACRPrototypeError.persistence("Recognition backend returned a non-HTTP response.")
+        }
+        guard (200..<300).contains(http.statusCode) else {
+            let body = String(data: data, encoding: .utf8) ?? "<non-text response>"
+            throw ACRPrototypeError.persistence("Recognition backend HTTP \(http.statusCode): \(body.prefix(300))")
+        }
+        return BackendReceipt(id: idempotencyKey.uuidString, acceptedAt: .now)
+    }
+
+    func fetchDeliveryMetrics() async throws -> BackendDeliveryMetrics {
+        let metricsURL = credentials.url.deletingLastPathComponent().appendingPathComponent("metrics")
+        var request = URLRequest(url: metricsURL)
+        request.setValue("Bearer \(credentials.token)", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw ACRPrototypeError.persistence("Recognition backend metrics request failed.")
+        }
+        return try JSONDecoder().decode(BackendDeliveryMetrics.self, from: data)
+    }
+}
+
 struct ACRCloudFingerprintGenerator: FingerprintGenerating {
     func makeFingerprint(from segment: CapturedAudioSegment) async throws -> AudioFingerprint {
         guard !segment.pcm16MonoData.isEmpty else { throw ACRPrototypeError.emptyFingerprint }

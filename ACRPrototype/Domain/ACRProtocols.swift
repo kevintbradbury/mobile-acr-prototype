@@ -34,6 +34,10 @@ protocol ACRBackendSubmitting: Sendable {
     func submit(_ result: ACRRecognitionResult, idempotencyKey: UUID) async throws -> BackendReceipt
 }
 
+protocol ACRBackendMetricsReading: Sendable {
+    func fetchDeliveryMetrics() async throws -> BackendDeliveryMetrics
+}
+
 struct ACRRecognitionResult: Codable, Sendable {
     let statusCode: Int
     let message: String?
@@ -51,4 +55,10 @@ struct ACRMatch: Codable, Sendable, Identifiable {
 struct BackendReceipt: Codable, Sendable {
     let id: String
     let acceptedAt: Date
+}
+
+struct BackendDeliveryMetrics: Codable, Sendable {
+    let totalRequests: Int
+    let duplicateRequests: Int
+    let duplicateProcessingRate: Double
 }
